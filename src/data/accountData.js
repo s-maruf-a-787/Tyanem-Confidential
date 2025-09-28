@@ -1,7 +1,6 @@
 // src/data/accountData.js
-import {User} from 'lucide-react';
 
-export const accountData = {
+export const personalData = {
     founder: {
         role: 'Founder', totalPayable: 11250, totalPaid: 4800, totalRevenue: 0,
         transactions: [
@@ -30,27 +29,3 @@ export const accountData = {
      // Add other team members here if you have them
 };
 
-
-
-// Role options for the selector
-export const roleOptions = [
-    {
-        value: 'founder',
-        label: 'Founder',
-        description: 'Founding member financial overview',
-        icon: User
-    },
-    {
-        value: 'cofounder',
-        label: 'Co-Founder',
-        description: 'Co-founding member financial data',
-        icon: User
-    },
-    {
-        value: 'ceo',
-        label: 'CEO',
-        description: 'Chief Executive Officer finances',
-        icon: User
-    }
-    // Add other team members here if you have them
-];

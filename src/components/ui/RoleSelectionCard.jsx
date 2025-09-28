@@ -1,13 +1,20 @@
-// src/components/ui/Option.jsx
+// src/components/ui/RoleSelectionCard.jsx
 import React from 'react';
+import { motion } from 'framer-motion';
 
-const OptionItem = ({ option, isSelected, onSelect, className = '' }) => {
+    const OptionItem = ({ option, isSelected, onSelect, className = '' }) => {
     const handleClick = () => {
-        onSelect(option.value);
+        onSelect(option.role);
     };
 
+    const getRoleStyles = (role) => {
+        if (role === 'founder') return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300';
+        if (role === 'cofounder') return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
+        if (role === 'ceo') return 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/50 dark:text-fuchsia-300';
+        return 'bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300';
+    };
     return (
-        <button
+        <motion.button
             onClick={handleClick}
             className={`w-full p-4 rounded-lg border text-left transition-all duration-300 hover:shadow-md 
                 ${isSelected 
@@ -20,25 +27,34 @@ const OptionItem = ({ option, isSelected, onSelect, className = '' }) => {
         >
             <div className="flex items-center justify-between">
                 <div className="flex-1">
-                    <h3 className="text-sm font-semibold text-foreground mb-1">
-                        {option.label}
+                    <h3 className={`w-max px-4 py-1.5 mb-1 text-lg font-semibold rounded-full ${getRoleStyles(option.role)}`}> 
+                        {option.title} 
                     </h3>
-                    {option.description && (
-                        <p className="text-xs text-muted-foreground">
-                            {option.description}
+                    {option.label && (
+                        <p className="px-1.5 text-xs text-muted-foreground">
+                            {option.label}
                         </p>
                     )}
                 </div>
                 {option.icon && (
-                    <div className={`ml-3 p-2 rounded-md ${isSelected ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
-                        <option.icon className="w-4 h-4" />
+                    <div className={`ml-3 p-2 rounded-full ${isSelected ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
+                        {option.isImage ? (
+                            <img src={option.icon} alt={option.name} className="w-11 h-11 rounded-full" />
+                        ) : (
+                           <option.icon className="w-10 h-10" />
+                        )}
+                    
                     </div>
                 )}
             </div>
             {isSelected && (
-                <div className="mt-2 w-full h-0.5 bg-gradient-to-r from-primary to-primary/50 rounded-full" />
+                <motion.div 
+                    initial={{ width: 0 }}
+                    animate={{ width: '100%' }}
+                    className="mt-4 h-0.5 bg-gradient-to-r from-primary via-primary to-primary/50 rounded-full"
+                />
             )}
-        </button>
+        </motion.button>
     );
 };
 
@@ -46,7 +62,7 @@ const Option = ({
     title, 
     description,
     options = [], 
-    selectedValue, 
+    selectedRole, 
     onSelectionChange,
     icon: Icon,
     className = '',
@@ -77,9 +93,9 @@ const Option = ({
             <div className={gridClasses} role="radiogroup" aria-label={title}>
                 {options.map((option) => (
                     <OptionItem
-                        key={option.value}
+                        key={option.role}
                         option={option}
-                        isSelected={selectedValue === option.value}
+                        isSelected={selectedRole === option.role}
                         onSelect={onSelectionChange}
                     />
                 ))}

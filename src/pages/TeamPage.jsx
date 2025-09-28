@@ -31,10 +31,11 @@ const TeamMemberCard = ({ member }) => {
             className={`bg-card p-6 rounded-lg border text-center shadow-sm hover:shadow-lg transition-all duration-300 w-full
             ${isActive ? 'border-primary ring-2 ring-primary' : 'border-border'}`}
         >
-            <div className={`w-max mx-auto mb-3 px-3 py-1 text-xs font-semibold rounded-full ${getRoleStyles(member.role)}`}>
+            <h3 className="text-xl mb-3 font-bold text-foreground">{member.name}</h3>
+            <div className={`w-max mx-auto  px-4 py-1 text-xs font-semibold rounded-full ${getRoleStyles(member.role)}`}>
                 {member.title}
             </div>
-            <h3 className="text-xl font-bold text-foreground">{member.name}</h3>
+            
             <p className="mt-2 text-sm text-muted-foreground">{member.description}</p>
         </button>
     );

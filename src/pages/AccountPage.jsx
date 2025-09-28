@@ -4,9 +4,10 @@ import { motion } from 'framer-motion';
 import { 
     DollarSign, TrendingUp, CircleAlert, CircleCheck, Clock, Wallet, CreditCard, PiggyBank, ChartBarBig
 } from 'lucide-react';
-import { accountData, roleOptions } from '../data/accountData';
+import { teamMembers } from '../data/team';
+import {personalData} from '../data/accountData';
 import SettingsCard from '../components/ui/SettingsCard';
-import Option from '../components/ui/Option';
+import Option from '../components/ui/RoleSelectionCard';
 
 
 
@@ -93,23 +94,25 @@ const TransactionItem = ({ transaction}) => {
     );
 };
 
+
+
 const AccountPage = () => {
     const [selectedRole, setSelectedRole] = useState('founder');
     const [visibleTransactions, setVisibleTransactions] = useState(6);
 
-    const currentAccountData = useMemo(() => {
-        return accountData[selectedRole] || accountData.founder;
+    const currentPersonalData = useMemo(() => {
+        return personalData[selectedRole] || personalData.founder;
     }, [selectedRole]);
 
         // calculated the total Due
     const totalDue = useMemo(() => {
-        return (currentAccountData.totalPayable - currentAccountData.totalPaid);
-    }, [currentAccountData]);
+        return (currentPersonalData.totalPayable - currentPersonalData.totalPaid);
+    }, [currentPersonalData]);
 
         // Sort transactions by ID in descending order (highest to lowest)
     const sortedTransactions = useMemo(() => {
-        return [...currentAccountData.transactions].sort((a, b) => b.id - a.id);
-    }, [currentAccountData.transactions]);
+        return [...currentPersonalData.transactions].sort((a, b) => b.id - a.id);
+    }, [currentPersonalData.transactions]);
 
     // Get displayed transactions based on visible count
     const displayedTransactions = useMemo(() => {
@@ -139,25 +142,25 @@ const AccountPage = () => {
                 title="Account Overview"
                 description="Select a role to view detailed financial information"
                 icon={Wallet}
-                options={roleOptions}
-                selectedValue={selectedRole}
+                options={teamMembers}
+                selectedRole={selectedRole}
                 onSelectionChange={handleRoleChange}
                 layout="grid"
                 className="w-full"
             />
 
             {/* Account Summary Cards */}
-            <SettingsCard title={`${currentAccountData.role} Financial Stats`} icon={ChartBarBig}>
+            <SettingsCard title={`${currentPersonalData.role} Financial Stats`} icon={ChartBarBig}>
                 <div className=" grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                     <AccountSummaryCard
                         title="Total Payable"
-                        value={currentAccountData.totalPayable}
+                        value={currentPersonalData.totalPayable}
                         icon={Clock}
                         valueColor="text-orange-600 dark:text-orange-400"
                     />
                     <AccountSummaryCard
                         title="Total Paid"
-                        value={currentAccountData.totalPaid}
+                        value={currentPersonalData.totalPaid}
                         icon={CircleCheck}
                         valueColor="text-green-600 dark:text-green-400"
                     />
@@ -169,7 +172,7 @@ const AccountPage = () => {
                     />
                     <AccountSummaryCard
                         title="Total Revenue"
-                        value={currentAccountData.totalRevenue}
+                        value={currentPersonalData.totalRevenue}
                         icon={TrendingUp}
                         valueColor="text-blue-600 dark:text-blue-400"
                     />
@@ -183,7 +186,7 @@ const AccountPage = () => {
                         <PiggyBank className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
                         <p className="text-lg font-medium text-foreground mb-2">No Transactions Found</p>
                         <p className="text-sm text-muted-foreground">
-                            No transactions found for {currentAccountData.role} role
+                            No transactions found for {currentPersonalData.role} role
                         </p>
                     </div>
                 ) : (
