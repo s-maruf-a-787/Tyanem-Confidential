@@ -1,0 +1,76 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode Colors (Default) */
+  --color-primary: 63 94 251;
+  --color-primary-foreground: 255 255 255;
+  --color-background: 241 245 249;
+  --color-foreground: 15 23 42;
+  --color-card: 255 255 255;
+  --color-muted: 241 245 249;
+  --color-muted-foreground: 100 116 139;
+  --color-border: 226 232 240;
+  --color-destructive: 220 38 38;
+  --founder-color: 49 46 129;
+  --cofounder-color: 4 120 87;
+  --ceo-color: 107 33 168;
+}
+
+/* ✨ NEW: Dark Mode Color Overrides */
+:root.dark {
+  --color-primary: 99 102 241;
+  --color-primary-foreground: 255 255 255;
+  --color-background: 15 23 42;
+  --color-foreground: 226 232 240;
+  --color-card: 30 41 59;
+  --color-muted: 51 65 85;
+  --color-muted-foreground: 148 163 184;
+  --color-border: 51 65 85;
+  --color-destructive: 239 68 68;
+  --founder-color: 199 210 254;
+  --cofounder-color: 107 235 186;
+  --ceo-color: 232 121 249;
+}
+
+body {
+  background-color: theme('colors.background');
+  color: theme('colors.foreground');
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reusable TaskItem Card Layer */
+@layer components {
+
+  /* ... existing task-card styles ... */
+  .task-card {
+    @apply bg-card border border-border rounded-lg p-4 mb-4 transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  .task-card-header {
+    @apply flex justify-between items-start gap-4;
+  }
+
+  .task-card-content {
+    @apply flex items-center gap-3;
+  }
+
+  .task-card-title {
+    @apply font-bold text-lg text-foreground;
+  }
+
+  .task-card-deadline {
+    @apply text-xs font-semibold bg-primary/10 text-primary rounded-full px-2.5 py-1 whitespace-nowrap;
+  }
+
+  .task-card-footer {
+    @apply flex items-center justify-between mt-4 pt-3 border-t border-border/70;
+  }
+
+  .task-card-assigned-tags {
+    @apply flex flex-wrap items-center gap-2;
+  }
+}
