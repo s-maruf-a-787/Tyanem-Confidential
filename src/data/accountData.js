@@ -1,6 +1,11 @@
 // src/data/accountData.js
 
 export const personalData = {
+        company: {
+        role: 'Company', totalPayable: 1000, totalPaid: 600, totalRevenue: 0,
+        transactions: [
+        ]
+    },
     founder: {
         role: 'Founder', totalPayable: 11250, totalPaid: 4800, totalRevenue: 0,
         transactions: [
@@ -17,13 +22,14 @@ export const personalData = {
         ]
     },
     ceo: {
-        role: 'CEO', totalPayable: 18000, totalPaid: 51200, totalRevenue: 0,
+        role: 'CEO', totalPayable: 18000, totalPaid: 53200, totalRevenue: 0,
         transactions: [
             { id: 1, type: 'paid', amount: 18000, date: '2025-09-01', description: 'Phase 1 Installment Completed' },
             { id: 2, type: 'paid', amount: 18700, date: '2025-09-01', description: 'Phase 2 Contribution' },
             { id: 3, type: 'revenue', amount: 50, date: '2025-09-05', description: 'Revenue Withdraw' },
             { id: 4, type: 'paid', amount: 3300, date: '2025-09-10', description: 'Phase 2 Installment Completed' },
             { id: 5, type: 'paid', amount: 11200, date: '2024-09-10', description: 'Phase 3 Contribution' },
+            { id: 6, type: 'paid', amount: 2000, date: '2024-09-29', description: 'Phase 3 Contribution' },
         ]
     }
      // Add other team members here if you have them

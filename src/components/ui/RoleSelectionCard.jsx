@@ -8,6 +8,7 @@ import { motion } from 'framer-motion';
     };
 
     const getRoleStyles = (role) => {
+        if (role === 'company') return 'bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300';
         if (role === 'founder') return 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300';
         if (role === 'cofounder') return 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300';
         if (role === 'ceo') return 'bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/50 dark:text-fuchsia-300';
@@ -37,11 +38,11 @@ import { motion } from 'framer-motion';
                     )}
                 </div>
                 {option.icon && (
-                    <div className={`ml-3 p-2 rounded-full ${isSelected ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
+                    <div className={`ml-3 p-1 rounded-full ${isSelected ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground'}`}>
                         {option.isImage ? (
-                            <img src={option.icon} alt={option.name} className="w-11 h-11 rounded-full" />
+                            <img src={option.icon} alt={option.name} className="w-12 h-12 rounded-full object-cover" />
                         ) : (
-                           <option.icon className="w-10 h-10" />
+                           <option.icon className="w-full h-full" />
                         )}
                     
                     </div>
@@ -59,13 +60,8 @@ import { motion } from 'framer-motion';
 };
 
 const Option = ({ 
-    title, 
-    description,
-    options = [], 
-    selectedRole, 
-    onSelectionChange,
-    icon: Icon,
-    className = '',
+    title, description, options = [], selectedRole, onSelectionChange,
+    icon: Icon, className = '',
     layout = 'grid' // 'grid' or 'list'
 }) => {
     const gridClasses = layout === 'grid' 

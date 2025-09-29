@@ -42,12 +42,13 @@ const TeamMemberCard = ({ member }) => {
 }
 
 const TeamPage = () => {
+    const visibleTeamMembers = teamMembers.filter(member => !member.hidden);
     return (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             <SettingsCard title="The Tyanem Authority Team" icon={Users}>
                 <p className="text-muted-foreground mb-6 -mt-2">Select a team member to view their assigned tasks.</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {teamMembers.map(member => (
+                    {visibleTeamMembers.map(member => (
                         <TeamMemberCard key={member.name} member={member} />
                     ))}
                 </div>

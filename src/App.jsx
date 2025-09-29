@@ -13,6 +13,7 @@ import LoginPage from './pages/LoginPage';
 import DashboardPage from './pages/DashboardPage';
 import SchedulePage from './pages/SchedulePage';
 import TeamPage from './pages/TeamPage';
+import CompanyAccPage from './pages/CompanyAccPage';
 import AccountPage from './pages/AccountPage';
 import LegalPage from './pages/LegalPage';
 import BrandingPage from './pages/BrandingPage';
@@ -46,6 +47,7 @@ function App() {
             <Route path="schedule" element={<SchedulePage />} />
             <Route path="team" element={<TeamPage />} />
             <Route path="account-info" element={<AccountPage />} />
+            <Route path="company-acc-info" element={<CompanyAccPage />} />
             <Route path="legal" element={<LegalPage />} />
             <Route path="branding" element={<BrandingPage />} />
             <Route path="development" element={<DevelopmentPage />} />

@@ -31,7 +31,7 @@ const AccountSummaryCard = ({ title, value, icon: Icon, className = '', valueCol
                 <div className="flex flex-col items-end gap-2">
                     <div className={`p-3 rounded-lg ${
                         title.includes('Payable') ? 'bg-orange-100 dark:bg-orange-900/20' :
-                        title.includes('Paid') ? 'bg-green-100 dark:bg-green-900/20' :
+                        title.includes('Paid') ? 'bg-green-100 dark:bg-orange-900/20' :
                         title.includes('Revenue') ? 'bg-blue-100 dark:bg-blue-900/20' :
                         'bg-red-100 dark:bg-red-900/20'
                     }`}>
@@ -108,6 +108,14 @@ const AccountPage = () => {
     const totalDue = useMemo(() => {
         return (currentPersonalData.totalPayable - currentPersonalData.totalPaid);
     }, [currentPersonalData]);
+
+        // calculated the total Deposit
+//     const totalDeposit = useMemo(() => {
+//         return (
+
+//         )
+//     }
+// )
 
         // Sort transactions by ID in descending order (highest to lowest)
     const sortedTransactions = useMemo(() => {

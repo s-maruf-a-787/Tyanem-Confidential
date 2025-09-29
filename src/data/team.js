@@ -1,9 +1,20 @@
 // src/data/team.js
+import companyLogo from '../components/assets/image/tyanemLogo.png';
 import youtube from '../components/assets/image/youtube.png';
 import twitter from '../components/assets/image/twitter.png';
 import communication from '../components/assets/image/communication.png';
 
 export const teamMembers = [
+        {
+        name: 'Tyanem',
+        role: 'company',
+        title: 'Tyanem Authority Inc.',
+        description: 'Oversees all technical development, architecture, and DevOps. Leads the research and implementation of core features.',
+        label: 'Founding member financial overview',
+        icon: companyLogo,
+        isImage: true,
+        hidden: true
+    },
     {
         name: 'Md. Noyon Hassan',
         role: 'founder',
